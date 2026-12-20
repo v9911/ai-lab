@@ -1,71 +1,94 @@
-# AI Lab
+<!-- AI Lab · experiments and applied AI -->
+<div align="center">
 
-> A practical engineering lab for local LLMs, AI agents, retrieval systems, and developer-focused automation.
+<img src="https://capsule-render.vercel.app/api?type=rect&height=190&color=0:0B1020,50:172554,100:312E81&text=AI%20LAB&fontSize=58&fontColor=F8FAFC&fontAlignY=42&desc=Explore%20models.%20Test%20systems.%20Keep%20the%20evidence.&descSize=15&descColor=C7D2FE&descAlignY=68" width="100%" alt="AI Lab — Explore models. Test systems. Keep the evidence." />
 
-![AI Engineering](https://img.shields.io/badge/AI-Engineering-7C3AED) ![Local LLMs](https://img.shields.io/badge/Local-LLMs-0EA5E9) ![Status](https://img.shields.io/badge/status-exploration-orange)
+**A practical workspace for local LLMs, agents, retrieval, and AI-powered developer tools.**
 
-AI Lab is a place to investigate how AI systems can be built, run, evaluated, and integrated into real workflows—with an emphasis on reproducible experiments and tools developers can actually use.
+![AI](https://img.shields.io/badge/Focus-AI_Engineering-7C3AED)
+![LLMs](https://img.shields.io/badge/Research-Local_LLMs-0EA5E9)
+![Status](https://img.shields.io/badge/Status-Exploration-orange)
+![Approach](https://img.shields.io/badge/Approach-Reproducible_Experiments-4F46E5)
 
-Rather than collecting disconnected demos, the long-term direction is to turn useful experiments into documented, reusable components.
-
-## 🔬 Areas of exploration
-
-- **Local language models:** running and interacting with LLMs on personal hardware.
-- **AI agents:** tool use, task decomposition, context handling, and controlled workflows.
-- **RAG:** document ingestion, chunking, retrieval, embeddings, and grounded answers.
-- **MCP integrations:** connecting models and agents to external tools and data sources.
-- **Developer automation:** code assistance, repository analysis, documentation, and workflow helpers.
-- **Evaluation:** latency, resource usage, output quality, repeatability, and failure cases.
-
-## 🧪 Experiment format
-
-Experiments should aim to include:
-
-1. The question or problem being investigated
-2. Environment, model, and configuration
-3. A reproducible setup or minimal example
-4. Results, limitations, and observations
-5. A conclusion about practical usefulness
-
-## 🧱 Possible project structure
-
-- experiments/ — focused experiments and prototypes
-- agents/ — agent patterns and workflows
-- rag/ — retrieval and knowledge pipelines
-- integrations/ — MCP and external tool connections
-- benchmarks/ — performance and quality measurements
-- examples/ — small reproducible demos
-- docs/ — setup notes and findings
-
-This is an evolving direction; folders will be introduced as the work grows.
-
-## 🗺️ Roadmap
-
-- [ ] Document local model setup and baseline experiments
-- [ ] Create a repeatable model evaluation template
-- [ ] Build a small tool-using agent
-- [ ] Prototype a document-based RAG pipeline
-- [ ] Explore MCP server/client integrations
-- [ ] Publish results with reproducible configuration
-
-## 🛠️ Technology
-
-**LLMs · Ollama · AI Agents · RAG · MCP · TypeScript · Python**
-
-Individual experiments may use different technologies. Each should explain its own requirements and setup.
-
-## ⚠️ Research status
-
-This repository is experimental. Results depend on model, hardware, configuration, and data; examples are not automatically production-ready. Sensitive data should not be sent to models or integrations without understanding their privacy and security implications.
-
-## 🤝 Contributions
-
-Useful experiment ideas, reproducible findings, and practical improvements are welcome. Please include context, setup steps, and limitations.
-
-## 📄 License
-
-A license will be selected and added as the repository matures.
+</div>
 
 ---
 
+## What this lab is for
+
+AI Lab explores how language models and AI systems can be run, evaluated, and connected to real developer workflows. The emphasis is on **reproducible experiments, practical integrations, and honest reporting of limitations**—not disconnected demos with no setup or evidence.
+
+Experiments may cover local inference, tool-using agents, retrieval-augmented generation (RAG), Model Context Protocol (MCP), and automation around code or documentation.
+
+> **Current state:** this repository is an evolving research plan. The topics below describe areas of exploration, not a catalog of implemented tools or published benchmark results.
+
+## Research tracks
+
+| Track | Questions to investigate |
+| --- | --- |
+| Local models | Which models run on available hardware? What are the memory, latency, and quality trade-offs? |
+| Agent workflows | How should tools, context, task boundaries, and failure recovery be handled? |
+| RAG pipelines | How do ingestion, chunking, embeddings, retrieval, and grounding affect answer quality? |
+| MCP integrations | What is the smallest safe interface between an agent and external tools? |
+| Developer automation | Which coding, repository, and documentation tasks benefit from AI assistance? |
+| Evaluation | How can quality, repeatability, resource use, and failure cases be measured? |
+
+## Experiment lifecycle
+
+```mermaid
+flowchart TD
+    Q[Question / hypothesis] --> E[Environment and configuration]
+    E --> R[Reproducible run]
+    R --> M[Measure quality and cost]
+    M --> N[Record failures and limits]
+    N --> C[Conclusion and next experiment]
+```
+
+## Experiment record
+
+Each experiment should make it possible for another developer to understand what happened and reproduce it:
+
+- **Question:** what is being tested, and why?
+- **Environment:** hardware, operating system, model/provider, version, and relevant configuration.
+- **Procedure:** setup steps, inputs, prompts, tools, and execution details.
+- **Evidence:** observed outputs, measurements, and evaluation method.
+- **Limitations:** known failure modes, data constraints, and factors that affect results.
+- **Conclusion:** what the evidence supports—and what it does not.
+
+## Responsible use
+
+- Keep credentials and private data out of prompts, logs, and committed examples.
+- Check model and provider data-retention policies before sending sensitive content.
+- Treat generated code and agent actions as untrusted until reviewed.
+- Distinguish measured results from estimates and anecdotal observations.
+- Do not label a prototype production-ready without testing its operational and security boundaries.
+
+## Roadmap
+
+- [ ] Document a repeatable local-model setup
+- [ ] Create a common experiment template and evaluation rubric
+- [ ] Record baseline inference and resource measurements
+- [ ] Build a small tool-using agent with explicit permissions
+- [ ] Prototype a document-grounded RAG flow
+- [ ] Explore MCP client/server patterns
+- [ ] Publish reproducible findings and known limitations
+
+## Technology direction
+
+**Local LLMs · Ollama · AI Agents · RAG · MCP · TypeScript · Python**
+
+Each experiment will state its own dependencies and setup rather than assume one stack fits every investigation.
+
+## Contributing
+
+Reproducible experiments, practical research questions, and careful write-ups are welcome. Include the environment, exact steps, evidence, and limitations so findings can be checked rather than taken on trust.
+
+## License
+
+No license has been selected yet. Until a root `LICENSE` file is added, reuse and redistribution terms are not defined.
+
+<div align="center">
+
 *Explore the systems. Measure the results. Keep the useful parts.*
+
+</div>
