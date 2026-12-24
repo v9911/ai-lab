@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "v9911-ai-lab"
+version = "0.1.0"
+description = "Reproducible experiments and tools for local AI systems."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+ai-lab-doctor = "ai_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
