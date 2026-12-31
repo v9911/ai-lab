@@ -1,0 +1,3 @@
+{"prompt":"Explain what an HTTP health endpoint should reveal, in two sentences."}
+{"prompt":"Give a concise checklist for validating an environment variable configuration without printing secrets."}
+{"prompt":"Describe one trade-off between a monolith and a modular service in plain language."}
