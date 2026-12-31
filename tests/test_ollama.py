@@ -123,3 +123,23 @@ class EvaluationRunnerTests(unittest.TestCase):
             result = evaluate("http://localhost:11434", "test-model", ["one", "two"], fail_fast=True)
         self.assertEqual(len(result), 1)
         self.assertFalse(result[0].success)
+
+
+    def test_evaluation_records_malformed_response_as_failure(self):
+        from ai_lab.evaluate import evaluate
+        with patch("ai_lab.evaluate.urlopen", return_value=FakeResponse({"unexpected": True})):
+            result = evaluate("http://localhost:11434", "test-model", ["hello"])
+        self.assertFalse(result[0].success)
+        self.assertIn("unexpected response shape", result[0].error)
+
+    def test_evaluation_rejects_invalid_timeout_before_request(self):
+        from ai_lab.evaluate import evaluate
+        with patch("ai_lab.evaluate.urlopen") as open_url:
+            with self.assertRaisesRegex(ValueError, "timeout"):
+                evaluate("http://localhost:11434", "test-model", ["hello"], timeout=0)
+        open_url.assert_not_called()
+
+    def test_evaluation_validates_non_empty_model(self):
+        from ai_lab.evaluate import evaluate
+        with self.assertRaisesRegex(ValueError, "model name"):
+            evaluate("http://localhost:11434", " ", ["hello"])
