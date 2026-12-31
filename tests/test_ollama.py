@@ -92,3 +92,34 @@ class OllamaClientTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvaluationRunnerTests(unittest.TestCase):
+    def test_loads_prompt_jsonl_and_rejects_empty_dataset(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from ai_lab.evaluate import load_prompts
+        with TemporaryDirectory() as directory:
+            dataset = Path(directory) / "prompts.jsonl"
+            dataset.write_text('{"prompt":"hello"}\\n\\n{"prompt":"world"}\\n', encoding="utf-8")
+            self.assertEqual(load_prompts(dataset), ["hello", "world"])
+            dataset.write_text(" \\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "no prompts"):
+                load_prompts(dataset)
+
+    def test_records_success_and_latency_without_semantic_score(self):
+        from ai_lab.evaluate import evaluate
+        response = FakeResponse({"response": "sample answer"})
+        with patch("ai_lab.evaluate.urlopen", return_value=response):
+            result = evaluate("http://localhost:11434", "test-model", ["hello"])
+        self.assertEqual(len(result), 1)
+        self.assertTrue(result[0].success)
+        self.assertGreaterEqual(result[0].elapsed_ms, 0)
+        self.assertIsNone(result[0].error)
+
+    def test_fail_fast_stops_after_first_failed_request(self):
+        from ai_lab.evaluate import evaluate
+        with patch("ai_lab.evaluate.urlopen", side_effect=URLError("offline")):
+            result = evaluate("http://localhost:11434", "test-model", ["one", "two"], fail_fast=True)
+        self.assertEqual(len(result), 1)
+        self.assertFalse(result[0].success)
