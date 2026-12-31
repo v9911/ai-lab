@@ -11,6 +11,7 @@ dependencies = []
 
 [project.scripts]
 ai-lab-doctor = "ai_lab.cli:main"
+ai-lab-evaluate = "ai_lab.evaluate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
