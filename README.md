@@ -62,7 +62,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 Tests mock HTTP responses and cover successful inspection, invalid configuration, HTTP errors, timeouts, malformed JSON, and CLI output. They do not require a running Ollama server.
 
-## Research tracks
+## Local evaluation runner\n\nRun a small prompt dataset against a selected Ollama model and collect latency and request status (not a semantic score):\n\n```bash\nPYTHONPATH=src python -m ai_lab.evaluate --model qwen2.5-coder:14b --dataset examples/prompts.jsonl --timeout 45 --output reports/local-run.json\n```\n\nThe runner supports JSONL prompt datasets, request timeouts, per-request result records, aggregate success/failure counts, optional fail-fast behavior, and an output report. It does not persist model responses. See [evaluation notes](docs/evaluation.md) for interpretation limits and reproducibility guidance.\n\n## Research tracks
 
 - Local model setup and resource measurements
 - Agent workflows with explicit tool boundaries
